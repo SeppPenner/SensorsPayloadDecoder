@@ -95,4 +95,46 @@ public class BasicDecodingTests
         Assert.IsNotNull(result.Occupancy);
         Assert.AreEqual(1, result.Occupancy);
     }
+
+    /// <summary>
+    ///     Tests the decoder with a grid eye type that is not followed by its 65 data bytes.
+    /// </summary>
+    [TestMethod]
+    public void TestTruncatedGridEyeFrame()
+    {
+        var data = new byte[] { 0x13, 0x00 };
+
+        var exception = Assert.ThrowsExactly<Exception>(() => ElsysHumidityPayloadDecoder.DecodePayload(data));
+        Assert.AreEqual(
+            "The payload is truncated. The type 0x13 at index 0 reads up to index 65, but the payload is only 2 bytes long.",
+            exception.Message);
+    }
+
+    /// <summary>
+    ///     Tests the decoder with a temperature type that is followed by one instead of two value bytes.
+    /// </summary>
+    [TestMethod]
+    public void TestTruncatedTemperatureValue()
+    {
+        var data = new byte[] { 0x01, 0x01 };
+
+        var exception = Assert.ThrowsExactly<Exception>(() => ElsysHumidityPayloadDecoder.DecodePayload(data));
+        Assert.AreEqual(
+            "The payload is truncated. The type 0x01 at index 0 reads up to index 2, but the payload is only 2 bytes long.",
+            exception.Message);
+    }
+
+    /// <summary>
+    ///     Tests the decoder with a payload whose last byte is a type byte, so its value is missing completely.
+    /// </summary>
+    [TestMethod]
+    public void TestTruncatedTypeByteAtTheEnd()
+    {
+        var data = new byte[] { 0x05, 0x01, 0x11 };
+
+        var exception = Assert.ThrowsExactly<Exception>(() => ElsysHumidityPayloadDecoder.DecodePayload(data));
+        Assert.AreEqual(
+            "The payload is truncated. The type 0x11 at index 2 reads up to index 3, but the payload is only 3 bytes long.",
+            exception.Message);
+    }
 }

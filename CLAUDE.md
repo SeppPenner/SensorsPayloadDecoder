@@ -22,7 +22,7 @@ One solution `src/SensorsPayloadDecoder.sln` with exactly five projects, all `ne
 - `src/SensorsPayloadDecoder.Bosch.Tests/SensorsPayloadDecoder.Bosch.Tests.csproj`: MSTest, one test
   class per Bosch message type.
 - `src/SensorsPayloadDecoder.Elsys.ErsEye.Tests/SensorsPayloadDecoder.Elsys.ErsEye.Tests.csproj`:
-  MSTest, `BasicDecodingTests` over five Elsys frames.
+  MSTest, `BasicDecodingTests` over eight Elsys frames.
 
 The two decoders do not know each other, the only thing they share is
 `SensorsPayloadDecoder.Shared`. Each one brings its own `MessageResult` in its own namespace, the
@@ -68,7 +68,7 @@ dotnet test src/SensorsPayloadDecoder.sln
   `dotnet build src/SensorsPayloadDecoder.sln --source https://api.nuget.org/v3/index.json`.
 - Tests are MSTest in the two test projects, which follow the same package set as the sibling
   repositories: `Microsoft.NET.Test.Sdk`, `MSTest.TestAdapter`, `MSTest.TestFramework`,
-  `coverlet.collector` and `GitVersion.MsBuild`. `dotnet test` runs 38 tests (33 Bosch, 5 Elsys),
+  `coverlet.collector` and `GitVersion.MsBuild`. `dotnet test` runs 41 tests (33 Bosch, 8 Elsys),
   they need no network, no fixture file and no hardware. Never claim a test run happened without
   running it.
 - There is no demo project and no application to start. The tests are the only way to verify a
@@ -130,8 +130,12 @@ Do not silently "clean up" these, they are existing behaviour:
   `MessageResult` is spelled `Co2`. Renaming the constant is an API break, it is left alone.
 - **Grid eye data is skipped, not decoded.** `Constants.GridEyeType` only advances the index by 65
   bytes, the 65 temperature values are dropped. `MessageResult` has no property for them.
-- **The Elsys decoder trusts the frame.** It reads `data[i + 1]` and further without a length check,
-  so a truncated payload throws `IndexOutOfRangeException` rather than a helpful error.
+- **The Elsys decoder checks the frame length itself, the vendor decoder does not.** Every case in
+  the switch calls `EnsureValueBytesAvailable` before it reads, so a truncated payload throws a
+  message naming the type byte, its index and the real length. `doc/Elsys/Elsys-Decoder.js` needs no
+  such check because a read behind a JavaScript array yields `undefined` and decodes to zero without
+  a word. This is the one place where the port deliberately does not follow the vendor decoder, do
+  not "restore" parity here.
 - **AppVeyor badge without CI in the repository.** `README.md` links an AppVeyor build that is
   configured outside of this repository. There is no `.github` folder and no pipeline file here.
 - **`src/SensorsPayloadDecoder.sln.DotSettings`** is tracked and holds nothing but a ReSharper user
