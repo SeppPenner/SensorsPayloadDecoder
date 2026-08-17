@@ -38,14 +38,9 @@ public class TestDownlinkConfirmableConfigurationMessage
     {
         var data = Array.Empty<byte>();
 
-        try
-        {
-            _ = BoschParkingSensorDecoder.DecodePayload(data, MessageType.DownlinkConfirmableConfigurationMessage);
-        }
-        catch (Exception ex)
-        {
-            Assert.AreEqual("payload", ex.Message);
-        }
+        var exception = Assert.ThrowsExactly<ArgumentNullException>(
+            () => BoschParkingSensorDecoder.DecodePayload(data, MessageType.DownlinkConfirmableConfigurationMessage));
+        Assert.AreEqual("The payload was null. (Parameter 'payload')", exception.Message);
     }
 
     /// <summary>
@@ -55,16 +50,12 @@ public class TestDownlinkConfirmableConfigurationMessage
     public void TestConfirmableConfigurationMessageFailingTooMuchBytes()
     {
         var data = new byte[] { 0x01, 0x01 };
-        try
-        {
-            _ = BoschParkingSensorDecoder.DecodePayload(data, MessageType.DownlinkConfirmableConfigurationMessage);
-        }
-        catch (Exception ex)
-        {
-            Assert.AreEqual(
-                "The downlink confirmable configuration message must contain exactly 1 byte.",
-                ex.Message);
-        }
+
+        var exception = Assert.ThrowsExactly<Exception>(
+            () => BoschParkingSensorDecoder.DecodePayload(data, MessageType.DownlinkConfirmableConfigurationMessage));
+        Assert.AreEqual(
+            "The downlink confirmable configuration message must contain exactly 1 byte.",
+            exception.Message);
     }
 
     /// <summary>

@@ -23,14 +23,9 @@ public class TestUplinkHeartbeatMessage
     {
         var data = Array.Empty<byte>();
 
-        try
-        {
-            _ = BoschParkingSensorDecoder.DecodePayload(data, MessageType.UplinkHeartbeatMessage);
-        }
-        catch (Exception ex)
-        {
-            Assert.AreEqual("payload", ex.Message);
-        }
+        var exception = Assert.ThrowsExactly<ArgumentNullException>(
+            () => BoschParkingSensorDecoder.DecodePayload(data, MessageType.UplinkHeartbeatMessage));
+        Assert.AreEqual("The payload was null. (Parameter 'payload')", exception.Message);
     }
 
     /// <summary>
@@ -41,14 +36,9 @@ public class TestUplinkHeartbeatMessage
     {
         var data = new byte[] { 0x01, 0x01 };
 
-        try
-        {
-            _ = BoschParkingSensorDecoder.DecodePayload(data, MessageType.UplinkHeartbeatMessage);
-        }
-        catch (Exception ex)
-        {
-            Assert.AreEqual("The uplink heartbeat message must contain exactly 1 byte.", ex.Message);
-        }
+        var exception = Assert.ThrowsExactly<Exception>(
+            () => BoschParkingSensorDecoder.DecodePayload(data, MessageType.UplinkHeartbeatMessage));
+        Assert.AreEqual("The uplink heartbeat message must contain exactly 1 byte.", exception.Message);
     }
 
     /// <summary>

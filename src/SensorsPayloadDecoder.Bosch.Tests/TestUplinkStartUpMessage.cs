@@ -23,14 +23,9 @@ public class TestUplinkStartUpMessage
     {
         var data = Array.Empty<byte>();
 
-        try
-        {
-            _ = BoschParkingSensorDecoder.DecodePayload(data, MessageType.UplinkStartUpMessage);
-        }
-        catch (Exception ex)
-        {
-            Assert.AreEqual("payload", ex.Message);
-        }
+        var exception = Assert.ThrowsExactly<ArgumentNullException>(
+            () => BoschParkingSensorDecoder.DecodePayload(data, MessageType.UplinkStartUpMessage));
+        Assert.AreEqual("The payload was null. (Parameter 'payload')", exception.Message);
     }
 
     /// <summary>
@@ -45,14 +40,9 @@ public class TestUplinkStartUpMessage
                 0x00, 0x00, 0x00
         };
 
-        try
-        {
-            _ = BoschParkingSensorDecoder.DecodePayload(data, MessageType.UplinkStartUpMessage);
-        }
-        catch (Exception ex)
-        {
-            Assert.AreEqual("The uplink startup message must contain exactly 17 bytes.", ex.Message);
-        }
+        var exception = Assert.ThrowsExactly<Exception>(
+            () => BoschParkingSensorDecoder.DecodePayload(data, MessageType.UplinkStartUpMessage));
+        Assert.AreEqual("The uplink startup message must contain exactly 17 bytes.", exception.Message);
     }
 
     /// <summary>

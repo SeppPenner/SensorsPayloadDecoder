@@ -103,16 +103,11 @@ public class TestDownlinkDataRateConfigurationMessage
     {
         var data = new byte[] { 0x01, 0x01 };
 
-        try
-        {
-            _ = BoschParkingSensorDecoder.DecodePayload(data, MessageType.DownlinkDataRateConfigurationMessage);
-        }
-        catch (Exception ex)
-        {
-            Assert.AreEqual(
-                "The downlink data rate configuration message must contain exactly 1 byte.",
-                ex.Message);
-        }
+        var exception = Assert.ThrowsExactly<Exception>(
+            () => BoschParkingSensorDecoder.DecodePayload(data, MessageType.DownlinkDataRateConfigurationMessage));
+        Assert.AreEqual(
+            "The downlink data rate configuration message must contain exactly 1 byte.",
+            exception.Message);
     }
 
     /// <summary>
@@ -135,13 +130,8 @@ public class TestDownlinkDataRateConfigurationMessage
     {
         var data = Array.Empty<byte>();
 
-        try
-        {
-            _ = BoschParkingSensorDecoder.DecodePayload(data, MessageType.DownlinkDataRateConfigurationMessage);
-        }
-        catch (Exception ex)
-        {
-            Assert.AreEqual("payload", ex.Message);
-        }
+        var exception = Assert.ThrowsExactly<ArgumentNullException>(
+            () => BoschParkingSensorDecoder.DecodePayload(data, MessageType.DownlinkDataRateConfigurationMessage));
+        Assert.AreEqual("The payload was null. (Parameter 'payload')", exception.Message);
     }
 }
