@@ -17,10 +17,10 @@ public class IrTemperature
     /// <summary>
     ///     Gets or sets the external temperature value.
     /// </summary>
-    public int? ExternalTemperature { get; set; }
+    public double? ExternalTemperature { get; set; }
 
     /// <summary>
     ///     Gets or sets the internal temperature value.
     /// </summary>
-    public int? InternalTemperature { get; set; }
+    public double? InternalTemperature { get; set; }
 }

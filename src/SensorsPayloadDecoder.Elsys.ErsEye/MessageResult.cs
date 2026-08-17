@@ -57,17 +57,17 @@ public class MessageResult
     /// <summary>
     ///     Gets or sets the external pressure value.
     /// </summary>
-    public int? ExternalPressure { get; set; }
+    public double? ExternalPressure { get; set; }
 
     /// <summary>
     ///     Gets or sets the external temperature 1 value.
     /// </summary>
-    public int? ExternalTemperature1 { get; set; }
+    public double? ExternalTemperature1 { get; set; }
 
     /// <summary>
     ///     Gets or sets the external temperature 2 value.
     /// </summary>
-    public int? ExternalTemperature2 { get; set; }
+    public double? ExternalTemperature2 { get; set; }
 
     /// <summary>
     ///     Gets or sets the GPS coordinate values.

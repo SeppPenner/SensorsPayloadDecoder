@@ -18,9 +18,47 @@ namespace SensorsPayloadDecoder.Elsys.ErsEye.Tests;
 public class BasicDecodingTests
 {
     /// <summary>
-    ///     The Elsys ERS sensor payload decoder.
+    ///     Tests the decoder with a message containing the external pressure. 101325 Pa are 101.325 hPa, so the fraction must
+    ///     survive the division.
     /// </summary>
-    public static readonly ElsysHumidityPayloadDecoder Decoder = new();
+    [TestMethod]
+    public void TestExternalPressure()
+    {
+        var data = new byte[] { 0x14, 0x00, 0x01, 0x8B, 0xCD };
+        var result = ElsysHumidityPayloadDecoder.DecodePayload(data);
+        Assert.IsNotNull(result.ExternalPressure);
+        Assert.AreEqual(101.325, result.ExternalPressure);
+    }
+
+    /// <summary>
+    ///     Tests the decoder with a message containing both external temperatures, a positive and a negative one, each with a
+    ///     fraction.
+    /// </summary>
+    [TestMethod]
+    public void TestExternalTemperatures()
+    {
+        var data = new byte[] { 0x0C, 0x00, 0xEA, 0x19, 0xFF, 0x16 };
+        var result = ElsysHumidityPayloadDecoder.DecodePayload(data);
+        Assert.IsNotNull(result.ExternalTemperature1);
+        Assert.AreEqual(23.4, result.ExternalTemperature1);
+        Assert.IsNotNull(result.ExternalTemperature2);
+        Assert.AreEqual(-23.4, result.ExternalTemperature2);
+    }
+
+    /// <summary>
+    ///     Tests the decoder with a message containing the IR (infrared) temperatures, a positive internal and a negative
+    ///     external one, each with a fraction.
+    /// </summary>
+    [TestMethod]
+    public void TestInfraredTemperature()
+    {
+        var data = new byte[] { 0x10, 0x00, 0xEA, 0xFF, 0x16 };
+        var result = ElsysHumidityPayloadDecoder.DecodePayload(data);
+        Assert.IsNotNull(result.IrTemperature.InternalTemperature);
+        Assert.AreEqual(23.4, result.IrTemperature.InternalTemperature);
+        Assert.IsNotNull(result.IrTemperature.ExternalTemperature);
+        Assert.AreEqual(-23.4, result.IrTemperature.ExternalTemperature);
+    }
 
     /// <summary>
     ///     Tests the decoder with a message containing motion and occupancy.

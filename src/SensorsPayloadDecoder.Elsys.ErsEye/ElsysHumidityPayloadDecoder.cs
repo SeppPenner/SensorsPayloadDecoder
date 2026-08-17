@@ -145,7 +145,7 @@ public class ElsysHumidityPayloadDecoder
                 case Constants.Temperature1Type: // External temperature value.
                     var extTemp = (data[i + 1] << 8) | data[i + 2];
                     extTemp = Bin16ToDecimal(extTemp);
-                    result.ExternalTemperature1 = extTemp / 10;
+                    result.ExternalTemperature1 = (double)extTemp / 10;
                     i += 2;
                     break;
 
@@ -169,8 +169,8 @@ public class ElsysHumidityPayloadDecoder
                     internalTemperature = Bin16ToDecimal(internalTemperature);
                     var externalTemperature = (data[i + 3] << 8) | data[i + 4];
                     externalTemperature = Bin16ToDecimal(externalTemperature);
-                    result.IrTemperature.InternalTemperature = internalTemperature / 10;
-                    result.IrTemperature.ExternalTemperature = externalTemperature / 10;
+                    result.IrTemperature.InternalTemperature = (double)internalTemperature / 10;
+                    result.IrTemperature.ExternalTemperature = (double)externalTemperature / 10;
                     i += 4;
                     break;
 
@@ -190,7 +190,7 @@ public class ElsysHumidityPayloadDecoder
 
                 case Constants.PressureType: // External Pressure value.
                     var temp = (data[i + 1] << 24) | (data[i + 2] << 16) | (data[i + 3] << 8) | data[i + 4];
-                    result.ExternalPressure = temp / 1000;
+                    result.ExternalPressure = (double)temp / 1000;
                     i += 4;
                     break;
 
@@ -219,7 +219,7 @@ public class ElsysHumidityPayloadDecoder
                 case Constants.Temperature2Type: // External temperature 2 value.
                     var externalTemperature2 = (data[i + 1] << 8) | data[i + 2];
                     externalTemperature2 = Bin16ToDecimal(externalTemperature2);
-                    result.ExternalTemperature2 = externalTemperature2 / 10;
+                    result.ExternalTemperature2 = (double)externalTemperature2 / 10;
                     i += 2;
                     break;
                 case Constants.DigitalInput2Type: // Digital input 2 value.
