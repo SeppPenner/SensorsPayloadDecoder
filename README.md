@@ -15,21 +15,27 @@ the [Elsys ERS sensor](https://www.elsys.se/en/ers-eye/) binary data.
 [![PayPal](https://img.shields.io/badge/PayPal-00457C?logo=paypal&logoColor=white)](https://paypal.me/th070795)
 
 ## Available for
-* Net 8.0
+* Net 10.0
 
 ## Net Framework latest and LTS versions
 * https://dotnet.microsoft.com/download/dotnet
 
 ## Basic usage
-```csharp
-var boschDecoder = new BoschParkingSensorDecoder();
-var data = new byte[] { 0x01 };
-var result = boschDecoder.DecodePayload(data, MessageType.UplinkHeartbeatMessage);
+Both decoders are called statically, there is no instance to create.
 
-var elsysDecoder = new ElsysHumidityPayloadDecoder();
-var data = new byte[] { 0x05, 0x01, 0x11, 0x01 };
-var result = elsysDecoder.DecodePayload(data);
+```csharp
+using SensorsPayloadDecoder.Bosch;
+using SensorsPayloadDecoder.Elsys.ErsEye;
+
+var boschData = new byte[] { 0x01 };
+var boschResult = BoschParkingSensorDecoder.DecodePayload(boschData, MessageType.UplinkHeartbeatMessage);
+
+var elsysData = new byte[] { 0x05, 0x01, 0x11, 0x01 };
+var elsysResult = ElsysHumidityPayloadDecoder.DecodePayload(elsysData);
 ```
+
+Both namespaces contain a type called `MessageResult`. As long as the results are held in `var`
+that does not matter, otherwise the two types need an alias.
 
 ## Further links
 

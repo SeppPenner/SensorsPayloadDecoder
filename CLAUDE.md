@@ -22,7 +22,7 @@ One solution `src/SensorsPayloadDecoder.sln` with exactly five projects, all `ne
 - `src/SensorsPayloadDecoder.Bosch.Tests/SensorsPayloadDecoder.Bosch.Tests.csproj`: MSTest, one test
   class per Bosch message type.
 - `src/SensorsPayloadDecoder.Elsys.ErsEye.Tests/SensorsPayloadDecoder.Elsys.ErsEye.Tests.csproj`:
-  MSTest, `BasicDecodingTests` over two real Elsys frames.
+  MSTest, `BasicDecodingTests` over five Elsys frames.
 
 The two decoders do not know each other, the only thing they share is
 `SensorsPayloadDecoder.Shared`. Each one brings its own `MessageResult` in its own namespace, the
@@ -68,7 +68,7 @@ dotnet test src/SensorsPayloadDecoder.sln
   `dotnet build src/SensorsPayloadDecoder.sln --source https://api.nuget.org/v3/index.json`.
 - Tests are MSTest in the two test projects, which follow the same package set as the sibling
   repositories: `Microsoft.NET.Test.Sdk`, `MSTest.TestAdapter`, `MSTest.TestFramework`,
-  `coverlet.collector` and `GitVersion.MsBuild`. `dotnet test` runs 35 tests (33 Bosch, 2 Elsys),
+  `coverlet.collector` and `GitVersion.MsBuild`. `dotnet test` runs 38 tests (33 Bosch, 5 Elsys),
   they need no network, no fixture file and no hardware. Never claim a test run happened without
   running it.
 - There is no demo project and no application to start. The tests are the only way to verify a
