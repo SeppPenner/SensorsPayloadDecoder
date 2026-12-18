@@ -1,5 +1,6 @@
 # Change history
 
+* **Version 1.0.10.0 (2026-12-18)** : Updated the NuGet packages and added Net 11.0 as a target framework.
 * **Version 1.0.9.0 (2026-08-17)** : Added a length check to the Elsys decoder, a truncated payload now reports the type byte and the real length instead of throwing an `IndexOutOfRangeException`.
 * **Version 1.0.8.0 (2026-08-17)** : Updated nuget packages, moved to Net 10.0, fixed the Bosch exception tests, kept the fraction of the Elsys temperature and pressure values (breaking change, five properties are `double?` instead of `int?` now), fixed the usage sample in the readme.
 * **Version 1.0.7.0 (2025-01-09)** : Updated Nuget packages, added audit mode, moved to Net9.0.
